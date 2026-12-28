@@ -8,7 +8,7 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: user:default/fazri
+  owner: fazri
   providesApis:
     - wagate-api
 ---
@@ -20,7 +20,7 @@ metadata:
 spec:
   type: openapi
   lifecycle: production
-  owner: user:default/fazri
+  owner: fazri
   definition: |
     openapi: 3.0.3
     info:
