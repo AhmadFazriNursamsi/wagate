@@ -1,0 +1,50 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: wagate
+  description: Gateway WhatsApp berupa REST API (Elysia dan Bun)
+  annotations:
+    github.com/project-slug: AhmadFazriNursamsi/wagate
+spec:
+  type: service
+  lifecycle: production
+  owner: guests
+  providesApis:
+    - wagate-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: wagate-api
+  description: API untuk mengirim pesan WhatsApp
+spec:
+  type: openapi
+  lifecycle: production
+  owner: guests
+  definition: |
+    openapi: 3.0.3
+    info:
+      title: WA-GATE API
+      version: ringkasan
+      description: Ringkasan dari README. Detail isi permintaan ada di README repo.
+    components:
+      securitySchemes:
+        apiKey:
+          type: apiKey
+          in: header
+          name: x-api-key
+    security:
+      - apiKey: []
+    paths:
+      /api/v1/send/:
+        post:
+          summary: Kirim pesan teks
+          responses:
+            default:
+              description: Lihat README
+      /api/v1/send/media:
+        post:
+          summary: Kirim pesan dengan media
+          responses:
+            default:
+              description: Lihat README
